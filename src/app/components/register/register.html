@@ -1,0 +1,75 @@
+<div class="flex justify-center items-center min-h-screen">
+  <p-card header="Login" [style]="{ width: '400px' }">
+    <form [formGroup]="registerForm" (ngSubmit)="onRegister()">
+      <div class="field">
+        <label for="username">User name</label>
+        <input 
+        type="text" 
+        pInputText 
+        class="w-full" 
+        id="username" 
+        formControlName="username" 
+        />
+        @if (username.invalid && (username.dirty || username.touched)) {
+        <small class="block p-error"> User name is required </small>
+        }
+      </div>
+
+      <div class="field">
+        <label for="email">Email</label>
+        <input type="text" pInputText class="w-full" id="email" formControlName="email" />
+        @if (email.invalid && (email.dirty || email.touched)) {
+        <small class="block p-error">
+          @if (email.hasError('required')) {
+          <span>Email is required</span>
+          } @else if (email.hasError('pattern')) {
+          <span>Email is invalid</span>
+          }
+        </small>
+        }
+      </div>
+      <div class="field">
+        <label for="password">Password</label>
+        <p-password
+          formControlName="password"
+          [feedback]="false"
+          [toggleMask]="true"
+          inputId="password"
+          inputStyleClass="w-full"
+          Class="w-full"
+        />
+        @if (password.invalid && (password.dirty || password.touched)) {
+        <small class="block p-error"> Password is required </small>
+        }
+      </div>
+      <div class="field">
+        <label for="confirmPassword">Confirm Password</label>
+        <p-password
+          formControlName="confirmPassword"
+          [feedback]="false"
+          [toggleMask]="true"
+          inputId="confirmPassword"
+          inputStyleClass="w-full"
+          class="w-full"
+        />
+        @if (confirmPassword.invalid && (confirmPassword.dirty || confirmPassword.touched)) {
+        <small class="block p-error">Confirm Password is required </small>
+        } 
+        @if (registerForm.hasError('passwordMismatch') && password.valid && confirmPassword.valid)
+        {
+        <small class="block p-error">Password mismatch </small>
+        }
+      </div>
+      <p-button
+        type="submit"
+        label="Register"
+        styleClass="w-full"
+        [disabled]="registerForm.invalid"
+      >
+      </p-button>
+    </form>
+    <div class="mt-4">Alredy a member? <a routerLink="/login">Login</a></div>
+    <p-button label="Logowanie" styleClass="w-full" type="submit" routerLink="/login">
+    </p-button>
+  </p-card>
+</div>

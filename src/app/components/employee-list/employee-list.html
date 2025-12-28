@@ -1,0 +1,70 @@
+<div class="card">
+  <p-table [value]="users" stripedRows [tableStyle]="{ 'min-width': '50rem' }">
+    <ng-template pTemplate="header">
+      <tr>
+        <th>Id</th>
+        <th>username</th>
+        <th>email</th>
+        <th>firstName</th>
+        <th>lastName</th>
+        <th>phoneNumber</th>
+        <th>address</th>
+        <th>city</th>
+        <th>postalCode</th>
+        <th>age</th>
+        <th>position</th>
+        <th>department</th>
+        <th>employeeStatus</th>
+        <th>permissionType</th>
+        <th>employmentDate</th>
+        <th>terminationDate</th>
+        <th>createdAt</th>
+      </tr>
+    </ng-template>
+    <ng-template pTemplate="body" let-user>
+      <tr>
+        <td>{{ user.id }}</td>
+        <td>{{ user.username }}</td>
+        <td>{{ user.email }}</td>
+        <td>{{ user.firstName }}</td>
+        <td>{{ user.lastName }}</td>
+        <td>{{ user.phoneNumber }}</td>
+        <td>{{ user.address }}</td>
+        <td>{{ user.city }}</td>
+        <td>{{ user.postalCode }}</td>
+        <td>{{ user.age }}</td>
+        <td>{{ user.position }}</td>
+        <td>{{ user.department }}</td>
+        <td>
+          <p-select
+            [(ngModel)]="user.employeeStatus"
+            [options]="employeeStatusOptions"
+            optionLabel="label"
+            optionValue="value"
+            appendTo="body"
+            class="w-full md:w-56"
+            (ngModelChange)="updateEmployeeStatus(user, $event)"
+            [disabled]="false"
+          >
+          </p-select>
+        </td>
+        <td>
+          <p-select
+            [(ngModel)]="user.permissionType"
+            [options]="permissionTypeOptions"
+            optionLabel="label"
+            optionValue="value"
+            appendTo="body"
+            class="w-full md:w-56"
+            (ngModelChange)="updatePermissionType(user, $event)"
+            [disabled]="true"
+          >
+          </p-select>
+        </td>
+        <td>{{ user.employmentDate }}</td>
+        <td>{{ user.terminationDate }}</td>
+        <td>{{ user.createdAt }}</td>
+      </tr>
+    </ng-template>
+  </p-table>
+</div>

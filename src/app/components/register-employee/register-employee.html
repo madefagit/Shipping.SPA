@@ -1,0 +1,216 @@
+<p-card [style]="{ width: 'auto', overflow: 'hidden' }">
+  <form [formGroup]="registerForm" (ngSubmit)="cancel()">
+    <ng-template #header>
+      <div>header</div>
+    </ng-template>
+    <ng-template #title> title </ng-template>
+    <!-- <ng-template #subtitle> subtitle </ng-template> -->
+    <div class="card">
+      <div
+        class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-x-2 gap-y-3 grid-flow-row-dense"
+      >
+        <div class="p-4 rounded-lg min-h-20 shadow-xl">
+          <p-floatlabel>
+            <input
+              pInputText
+              fluid
+              type="text"
+              id="username"
+              autocomplete="off"
+              formControlName="username"
+            />
+            <label for="username">username</label>
+          </p-floatlabel>
+          @if (username.invalid && (username.dirty || username.touched)) {
+          <small class="block p-error"> User name is required </small>
+          }
+        </div>
+        <div class="p-4 rounded-lg min-h-20 shadow-xl">
+          <p-floatlabel>
+            <input
+              pInputText
+              fluid
+              type="text"
+              id="firstName"
+              autocomplete="off"
+              formControlName="firstName"
+            />
+            <label for="firstName">firstName</label>
+          </p-floatlabel>
+          @if (firstName.invalid && (firstName.dirty || firstName.touched)) {
+          <small class="block p-error"> firstName is required </small>
+          }
+        </div>
+        <div class="p-4 rounded-lg min-h-20 shadow-xl">
+          <p-floatlabel>
+            <input
+              pInputText
+              fluid
+              type="text"
+              id="lastName"
+              autocomplete="off"
+              formControlName="lastName"
+            />
+            <label for="lastName">lastName</label>
+          </p-floatlabel>
+        </div>
+        <div class="bg-yellow-200 p-4 rounded-lg min-h-20 shadow-xl">
+          <p-floatlabel>
+            <p-inputmask
+              mask="999-999-999"
+              fluid
+              placeholder="___-___-___"
+              autocomplete="off"
+              id="phoneNumber"
+              formControlName="phoneNumber"
+            />
+            <label for="phoneNumber">phoneNumber</label>
+          </p-floatlabel>
+          @if (phoneNumber.invalid && (phoneNumber.dirty || phoneNumber.touched)) { @if
+          (phoneNumber.errors?.['required']) {
+          <small class="block p-error">Numer telefonu jest wymagany</small>
+          } @if (phoneNumber.errors?.['pattern']) {
+          <small class="block p-error">Format numeru: 999-999-999</small>
+          } }
+        </div>
+        <div class="p-4 rounded-lg min-h-20 shadow-xl">
+          <p-floatlabel>
+            <input
+              pInputText
+              fluid
+              type="text"
+              id="address"
+              autocomplete="off"
+              formControlName="address"
+            />
+            <label for="address">address</label>
+          </p-floatlabel>
+        </div>
+        <div class="p-4 rounded-lg min-h-20 shadow-xl">
+          <p-floatlabel>
+            <input
+              pInputText
+              fluid
+              type="text"
+              id="city"
+              autocomplete="off"
+              formControlName="city"
+            />
+            <label for="city">city</label>
+          </p-floatlabel>
+        </div>
+        <div class="bg-yellow-200 p-4 rounded-lg min-h-20 shadow-xl">
+          <p-floatlabel>
+            <p-inputmask
+              mask="99-999"
+              fluid
+              placeholder="__-___"
+              autocomplete="off"
+              id="postalCode"
+              formControlName="postalCode"
+            />
+            <label for="postalCode">postalCode</label>
+          </p-floatlabel>
+          @if (postalCode.invalid && (postalCode.dirty || postalCode.touched)) { @if
+          (postalCode.errors?.['required']) {
+          <small class="block p-error">Kod pocztowy jest wymagany</small>
+          } @if (postalCode.errors?.['pattern']) {
+          <small class="block p-error">Format kodu pocztowego: 99-999</small>
+          } }
+        </div>
+        <div class="p-4 rounded-lg min-h-20 shadow-xl">
+          <p-floatlabel>
+            <p-datepicker
+              formControlName="dateOfBirth"
+              dateFormat="yy-mm-dd"
+              [showIcon]="true"
+              fluid
+              appendTo="body"
+              [showOnFocus]="false"
+            />
+            <label for="dateOfBirth">dateOfBirth</label>
+          </p-floatlabel>
+          @if (dateOfBirth.invalid && (dateOfBirth.dirty || dateOfBirth.touched)) { @if
+          (dateOfBirth.errors?.['required']) {
+          <small class="block p-error">Data urodzenia jest wymagana</small>
+          } @if (dateOfBirth.errors?.['pattern']) {
+          <small class="block p-error">Format daty urodzenia: yyyy-MM-dd</small>
+          } }
+        </div>
+        <div class="p-4 rounded-lg min-h-20 shadow-xl">
+          <p-floatlabel>
+            <input
+              pInputText
+              fluid
+              type="text"
+              id="position"
+              autocomplete="off"
+              formControlName="position"
+            />
+            <label for="position">position</label>
+          </p-floatlabel>
+        </div>
+        <div class="p-4 rounded-lg min-h-20 shadow-xl">
+          <p-floatlabel>
+            <input
+              pInputText
+              fluid
+              id="email"
+              autocomplete="off"
+              formControlName="email"
+            />
+            <label for="email">email</label>
+          </p-floatlabel>
+        </div>
+        <div class="p-4 rounded-lg min-h-20 shadow-xl">
+          <p-floatlabel>
+            <p-select
+              inputId="department"
+              formControlName="department"
+              [options]="departmentOptions"
+              fluid
+              optionLabel="label"
+              optionValue="value"
+              appendTo="body"
+            >
+            </p-select>
+            <label for="department">department</label>
+          </p-floatlabel>
+        </div>
+        <div class="p-4 rounded-lg min-h-20 shadow-xl">
+          <p-floatlabel>
+            <p-select
+              inputId="employeeStatus"
+              formControlName="employeeStatus"
+              [options]="employeeStatusOptions"
+              fluid
+              optionLabel="label"
+              optionValue="value"
+              appendTo="body"
+            >
+            </p-select>
+            <label for="employeeStatus">employeeStatus</label>
+          </p-floatlabel>
+        </div>
+        <div class="p-4 rounded-lg min-h-20 shadow-xl">
+          <p-floatlabel>
+            <p-select
+              inputId="permissionType"
+              formControlName="permissionType"
+              [options]="permissionTypeOptions"
+              fluid
+              optionLabel="label"
+              optionValue="value"
+              appendTo="body"
+            >
+            </p-select>
+            <label for="permissionType">permissionType</label>
+          </p-floatlabel>
+        </div>
+      </div>
+    </div>
+    <ng-template #footer>
+      <div class="flex gap-4 mt-1">footer</div>
+    </ng-template>
+  </form>
+</p-card>

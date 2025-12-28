@@ -1,0 +1,49 @@
+@if (!registerMode) {
+<div class="container">
+  <head>
+    <title>Shipping Transport</title>
+  </head>
+  <body>
+    <!-- <header>
+            <h1>shipping Transport</h1>
+            <nav>
+                <a href="#">Strona główna</a>
+                <a href="#uslugi">Usługi</a>
+                <a href="#kontakt">Kontakt</a>
+                <a href="#zaloguj" (click)="registerToggle()">Firma</a>
+            </nav>
+        </header> -->
+
+    <section class="hero">Profesjonalny transport krajowy i międzynarodowy</section>
+
+    <section id="uslugi" class="section">
+      <h2>Nasze usługi</h2>
+      <p>
+        Firma shipping oferuje kompleksowe usługi transportowe dla firm i klientów indywidualnych.
+      </p>
+
+      <div class="services">
+        <div class="service-box">Transport krajowy</div>
+        <div class="service-box">Transport międzynarodowy</div>
+        <div class="service-box">Spedycja i logistyka</div>
+        <div class="service-box">Transport ekspresowy</div>
+      </div>
+    </section>
+
+    <section id="kontakt" class="section">
+      <h2>Kontakt</h2>
+      <p><strong>Shipping Transport</strong></p>
+      <p>Email: kontakt@shipping.pl</p>
+      <p>Telefon: +48 600 000 000</p>
+      <p>Adres: Ul. Transportowa 10, 00-001 Warszawa</p>
+    </section>
+
+    <footer>© 2025 Shipping Transport – Wszystkie prawa zastrzeżone</footer>
+  </body>
+</div>
+} @if (registerMode) {
+<div class="container">
+  <app-register-employee (cancelRegister)="cancelRegisterMode($event)"></app-register-employee>
+</div>
+}
+<router-outlet></router-outlet>

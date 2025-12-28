@@ -1,0 +1,14 @@
+<div class="card">
+  <p-toast />
+
+  <p-menubar [model]="items">
+    <ng-template pTemplate="end">
+      <div class="menubar-end">
+        <p-menubar class="profile" [model]="kontoProfile"></p-menubar>
+        <p-menubar class="konto" [model]="kontoItems"></p-menubar>
+      </div>
+    </ng-template>
+  </p-menubar>
+</div>
+
+<router-outlet></router-outlet>
