@@ -73,6 +73,12 @@ export class Nav {
         icon: 'pi pi-users',
         //item: this.authService.loggedInSignal(),
         command: () => this.router.navigate(['/uzytkownicyList'])
+      },
+      {
+        label: 'Test',
+        icon: 'pi pi-users',
+        //item: this.authService.loggedInSignal(),
+        command: () => this.router.navigate(['/reactfieldpermissions'])
       }
     ];
   }

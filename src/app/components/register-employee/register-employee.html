@@ -1,11 +1,6 @@
-<p-card [style]="{ width: 'auto', overflow: 'hidden' }">
-  <form [formGroup]="registerForm" (ngSubmit)="cancel()">
-    <ng-template #header>
-      <div>header</div>
-    </ng-template>
-    <ng-template #title> title </ng-template>
-    <!-- <ng-template #subtitle> subtitle </ng-template> -->
+  <p-fieldset legend="Edycja użytkownika"  [toggleable]="true">
     <div class="card">
+    <form [formGroup]="registerForm" (ngSubmit)="test()">
       <div
         class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-x-2 gap-y-3 grid-flow-row-dense"
       >
@@ -152,12 +147,12 @@
         </div>
         <div class="p-4 rounded-lg min-h-20 shadow-xl">
           <p-floatlabel>
-            <input
-              pInputText
-              fluid
-              id="email"
-              autocomplete="off"
-              formControlName="email"
+            <input 
+            pInputText 
+            fluid 
+            id="email" 
+            autocomplete="off" 
+            formControlName="email"
             />
             <label for="email">email</label>
           </p-floatlabel>
@@ -208,9 +203,17 @@
           </p-floatlabel>
         </div>
       </div>
-    </div>
-    <ng-template #footer>
-      <div class="flex gap-4 mt-1">footer</div>
-    </ng-template>
-  </form>
-</p-card>
+      <div class="p-4 rounded-lg min-h-20 min-w-60 shadow-xl">
+        <p-button
+        type="submit"
+        label="Zapisz"
+        [disabled]="!registerForm.invalid"
+      >
+      </p-button>
+      </div>
+    </form>
+  </div>
+  <ng-template #footer>
+    <div class="flex gap-4 mt-1">footer</div>
+  </ng-template>
+  </p-fieldset>

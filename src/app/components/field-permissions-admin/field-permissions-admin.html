@@ -1,86 +1,90 @@
 <p-card header="Uprawnienia pól - profil {{ profileCode }}">
-  <div class=" flex justify-start gap-x-6">
-    <div>
-    <p-select
+  <form [formGroup]="form">
+
+    <div class="flex justify-start gap-x-6 mb-4">
+      <p-select
+        formControlName="newFieldCode"
         [options]="appFields()"
         optionLabel="label"
         optionValue="code"
-        [(ngModel)]="newFieldCode"
-        placeholder="Dodaj pole"
-      >
+        [filter]="true"
+        filterBy="code"
+        [showClear]="true"
+        placeholder="Wybierz pole"
+        class="w-full md:w-56">
       </p-select>
-</div>  
-<div>
+
       <button
         pButton
         label="Dodaj"
-        (click)="addField(newFieldCode)"
-        [disabled]="!newFieldCode"
-      ></button>
-      </div>
-  </div>    
+        type="button"
+        (click)="addField()"
+        [disabled]="!form.get('newFieldCode')?.value">
+      </button>
+    </div>
 
-  <p-table [value]="permissions()" dataKey="fieldCode">
-    <ng-template pTemplate="header">
-      <tr>
-        <th>Pole</th>
-        <th>Widoczne</th>
-        <th>Edytowalne</th>
-        <th>Wymagane</th>
-      </tr>
-    </ng-template>
+    <p-table
+      [value]="fields.controls"
+      dataKey="fieldCode">
 
-    <ng-template pTemplate="body" let-field>
-      <tr>
-        <td>{{ field.fieldCode }}</td>
+      <ng-template pTemplate="header">
+        <tr>
+          <th>Pole</th>
+          <th>Widoczne</th>
+          <th>Edytowalne</th>
+          <th>Wymagane</th>
+          <th></th>
+        </tr>
+      </ng-template>
 
-        <td>
-          <p-checkbox 
-            [(ngModel)]="field.visible" 
-            binary="true"
-            (ngModelChange)="onVisibleChange(field)"
-            > 
-          </p-checkbox>
-        </td>
+      <ng-template pTemplate="body" let-row let-i="rowIndex">
+        <tr [formGroup]="row">
+          <td>{{ row.get('fieldCode')?.value }}</td>
 
-        <td>
-          <p-checkbox 
-            [(ngModel)]="field.editable" 
-            binary="true" 
-            [disabled]="!field.visible"
-            (ngModelChange)="onEditableChange(field)"
-          >
-          </p-checkbox>
-        </td>
+          <td>
+            <p-checkbox
+              binary="true"
+              formControlName="visible">
+            </p-checkbox>
+          </td>
 
-        <td>
-          <p-checkbox
-            [(ngModel)]="field.isRequired"
-            binary="true"
-            [disabled]="!field.visible || !field.editable"
-            (ngModelChange)="onRequiredChange(field)"
-          >
-          </p-checkbox>
-        </td>
-        <td>
-          <button
-            pButton
-            type="button"
-            icon="pi pi-trash"
-            severity="danger"
-            (click)="removeField(field.fieldCode)">
-          </button>
-        </td>
-      </tr>
-    </ng-template>
-  </p-table>
+          <td>
+            <p-checkbox
+              binary="true"
+              formControlName="editable">
+            </p-checkbox>
+          </td>
 
-  <div class="mt-3 flex justify-start">
-    <button 
-    pButton 
-    label="Zapisz" 
-    icon="pi pi-save" 
-    (click)="save()">
-    </button>
-  </div>
+          <td>
+            <p-checkbox
+              binary="true"
+              formControlName="isRequired">
+            </p-checkbox>
+          </td>
+
+          <td>
+            <button
+              pButton
+              type="button"
+              icon="pi pi-trash"
+              severity="danger"
+              (click)="removeField(i)">
+            </button>
+          </td>
+        </tr>
+      </ng-template>
+
+    </p-table>
+
+    <div class="mt-3 flex justify-start">
+      <button
+        pButton
+        label="Zapisz"
+        icon="pi pi-save"
+        type="button"
+        (click)="save()">
+      </button>
+    </div>
+
+  </form>
 </p-card>

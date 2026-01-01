@@ -14,6 +14,7 @@ import { DatePickerModule } from 'primeng/datepicker';
 import { DropdownOption } from '../../_models/DropdownOption';
 import { DictionaryService } from '../../_services/Dictionary.service';
 import { SelectModule } from 'primeng/select';
+import { FieldsetModule } from 'primeng/fieldset';
 
 
 @Component({
@@ -29,6 +30,7 @@ import { SelectModule } from 'primeng/select';
     InputMaskModule,
     DatePickerModule,
     SelectModule,
+    FieldsetModule,
     //RouterOutlet,
 
   ],
@@ -43,8 +45,9 @@ export class RegisterEmployee {
 
   durationInSeconds = 5;
 
+
   model: any = {};
-private dictService = inject(DictionaryService);
+  private dictService = inject(DictionaryService);
   // opcje select dla statusu
   employeeStatusOptions: DropdownOption[] = [];
   permissionTypeOptions: DropdownOption[] = [];
@@ -79,15 +82,16 @@ private dictService = inject(DictionaryService);
     address: new FormControl('', [Validators.required]),
     city: new FormControl('', [Validators.required]),
     postalCode: new FormControl('', [Validators.required, Validators.pattern(/^\d{2}-\d{3}$/)]),
-    dateOfBirth: new FormControl('', [Validators.required, Validators.pattern(/^\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$/)]),
+    //dateOfBirth_1: new FormControl('', [Validators.required, Validators.pattern(/^\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$/)]),
+    dateOfBirth: new FormControl('', [Validators.required]),
     position: new FormControl('', [Validators.required]),
     department: new FormControl('', [Validators.required]),
     employeeStatus: new FormControl('', [Validators.required]),
     permissionType: new FormControl('', [Validators.required]),
-    email: new FormControl(''),
-    email_tmp: new FormControl('', [Validators.required, Validators.pattern(/[a-z0-9\._%\+\-]+@[a-z0-9\.\-]+\.[a-z]{2,}$/)]),
-    password: new FormControl('', [Validators.required]),
-    confirmPassword: new FormControl('', [Validators.required])
+    email: new FormControl({ value: '', disabled: true })
+    // email_tmp: new FormControl('', [Validators.required, Validators.pattern(/[a-z0-9\._%\+\-]+@[a-z0-9\.\-]+\.[a-z]{2,}$/)]),
+    // password: new FormControl('', [Validators.required]),
+    // confirmPassword: new FormControl('', [Validators.required])
   }, {
     validators: passwordMismatchValidator
   });
@@ -119,6 +123,13 @@ private dictService = inject(DictionaryService);
     this.cancelRegister.emit(false);
   }
 
+  test() {
+    const user = { ...this.registerForm.value };
+    //delete user.confirmPassword;
+    //this.testowy = user.department;
+    console.log('departament: ' + user);
+  }
+
   get username() {
     return this.registerForm.controls['username'];
   };
@@ -135,7 +146,10 @@ private dictService = inject(DictionaryService);
   get dateOfBirth() {
     return this.registerForm.controls['dateOfBirth'];
   };
-    get employeeStatus() {
+  get department() {
+    return this.registerForm.controls['department'];
+  };
+  get employeeStatus() {
     return this.registerForm.controls['employeeStatus'];
   };
 

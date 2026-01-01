@@ -28,6 +28,19 @@ export class ProfileFieldPermissionService {
     );
   }
 
+  updateFromForm(formFields: any[]) {
+    const permissions = this.permissions();
+    if (!permissions) return;
+
+    permissions.fields = formFields.map(f => ({
+      fieldCode: f.fieldCode,
+      visible: f.visible,
+      editable: f.editable,
+      isRequired: f.isRequired
+    }));
+  }
+
+
   addField(fieldCode: string) {
     const current = this._permissions();
     if (!current) return;
